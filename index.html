@@ -139,7 +139,7 @@
       font-weight: 400; margin-bottom: 0;
     }
 
-    /* SECTION 2: 50/50 Sticky Scroll-Reveal Engine (Artist Statement) */
+    /* SECTION 2: 50/50 Sticky Scroll-Reveal Engine (Continuous Artist Statement) */
     .fifty-fifty-scroll { position: relative; height: 380vh; }
     .fifty-fifty-sticky {
       position: sticky; top: 0; height: 100vh; width: 100%;
@@ -169,7 +169,7 @@
     .sticky-panels-stage { position: relative; height: 100%; max-height: 78vh; }
     .scroll-panel {
       position: absolute; inset: 0; background: var(--slab-light); color: var(--text-dark);
-      padding: clamp(2rem, 4.2vw, 4rem); display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(2.25rem, 4.5vw, 4.25rem); display: flex; flex-direction: column; justify-content: center;
       box-shadow: 0 35px 90px rgba(0, 0, 0, 0.55); opacity: 0;
       transform: translateY(70px) scale(0.97); pointer-events: none;
       transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
@@ -178,14 +178,15 @@
     .scroll-panel.passed { opacity: 0; transform: translateY(-70px) scale(0.97); }
     .panel-counter {
       font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.2em; text-transform: uppercase; color: #0284c7; margin-bottom: 1rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: #0284c7; margin-bottom: 1.5rem;
     }
-    .scroll-panel h2 {
-      font-family: 'Syne', sans-serif; font-size: clamp(1.7rem, 3vw, 2.65rem);
-      font-weight: 800; line-height: 1.08; letter-spacing: -0.02em;
-      text-transform: uppercase; margin-bottom: 1.4rem; color: var(--text-dark);
+    .scroll-panel p {
+      font-size: clamp(1.08rem, 1.35vw, 1.22rem);
+      color: var(--text-dark);
+      margin-bottom: 1.5rem;
+      line-height: 1.85;
+      font-weight: 400;
     }
-    .scroll-panel p { font-size: 1.04rem; color: var(--muted-dark); margin-bottom: 1.15rem; line-height: 1.75; }
     .panel-progress-dots { display: flex; gap: 0.6rem; margin-top: 1.5rem; }
     .dot { height: 4px; flex: 1; background: rgba(12, 14, 18, 0.15); transition: background 0.3s ease; }
     .dot.active { background: var(--text-dark); }
@@ -225,41 +226,70 @@
     .span-4 { grid-column: span 4; }
     .span-12 { grid-column: span 12; }
     .art-img-wrap { position: relative; width: 100%; height: 100%; min-height: 400px; overflow: hidden; }
-    .art-card.tall .art-img-wrap { min-height: 540px; }
+    .art-card.tall .art-img-wrap { min-height: 560px; }
     .art-card.wide .art-img-wrap { min-height: 480px; }
+    .art-card.vertical-card .art-img-wrap { aspect-ratio: 3 / 4; min-height: 560px; }
     .art-img-wrap img {
       width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;
       transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
     }
     .art-card:hover .art-img-wrap img { transform: scale(1.045); }
 
-    /* SECTION 4: Meet the Artist Slab */
-    .artist-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3.5rem; align-items: center; }
+    /* SECTION 4: Compact, Balanced About the Photographer Slab */
+    .artist-slab-compact {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .artist-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
     .portrait-frame {
       position: relative; border: 1px solid var(--border-dark); overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18); background: #000; cursor: pointer;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16); background: #000; cursor: zoom-in;
+      aspect-ratio: 4 / 5;
     }
     .portrait-frame img {
-      width: 100%; height: 540px; object-fit: cover; object-position: center center;
+      width: 100%; height: 100%; object-fit: cover; object-position: center center;
       display: block; transition: transform 0.7s ease;
     }
     .portrait-frame:hover img { transform: scale(1.03); }
-    .portrait-tag {
-      position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
-      background: rgba(12, 14, 18, 0.9); color: #ffffff; padding: 0.6rem 1rem;
-      font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em;
-      text-transform: uppercase; display: flex; justify-content: space-between;
-      align-items: center; border: 1px solid rgba(255, 255, 255, 0.15);
+    .artist-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
     }
-    .artist-meta-grid {
-      display: grid; grid-template-columns: 1fr; gap: 2rem;
-      font-family: 'Space Mono', monospace; font-size: 0.95rem;
+    .artist-details h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--text-dark);
     }
-    .artist-meta-grid div { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-dark); }
-    .artist-meta-grid div:last-child { padding-bottom: 0; border-bottom: none; }
-    .artist-meta-grid div span {
-      display: block; color: var(--muted-dark); font-size: 0.72rem;
-      letter-spacing: 0.16em; margin-bottom: 0.4rem;
+    .artist-location-pill {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 1.1rem 1.4rem;
+      background: rgba(12, 14, 18, 0.05);
+      border-left: 3px solid #0284c7;
+      font-family: 'Space Mono', monospace;
+    }
+    .artist-location-pill span {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+    .artist-location-pill strong {
+      font-size: 1rem;
+      color: var(--text-dark);
+      letter-spacing: 0.05em;
     }
 
     /* SECTION 5: Monumental Cutout Finale */
@@ -288,21 +318,8 @@
     .lightbox.active { display: flex; }
     .lightbox-single-wrap { display: flex; justify-content: center; align-items: center; }
     .lightbox-single-wrap img {
-      max-width: 90vw; max-height: 80vh; object-fit: contain;
+      width: auto; height: auto; max-width: 90vw; max-height: 80vh; object-fit: contain;
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85); border: 1px solid var(--border-glass);
-    }
-    .lightbox-dual-wrap {
-      display: none; gap: 2rem; max-width: 92vw; max-height: 78vh;
-      align-items: center; justify-content: center;
-    }
-    .lightbox-dual-card { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
-    .lightbox-dual-card img {
-      max-width: 43vw; max-height: 72vh; object-fit: contain;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85); border: 1px solid var(--border-glass);
-    }
-    .lightbox-dual-card span {
-      font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em;
-      color: var(--muted-light); text-transform: uppercase;
     }
     .lightbox-bar {
       margin-top: 1.4rem; display: flex; align-items: center; gap: 1.5rem;
@@ -330,9 +347,8 @@
       }
       .span-8, .span-6, .span-4 { grid-column: span 12; }
       .artist-grid { grid-template-columns: 1fr; }
+      .portrait-frame { max-width: 340px; }
       .telemetry-bar { display: none; }
-      .lightbox-dual-wrap { flex-direction: column; overflow-y: auto; }
-      .lightbox-dual-card img { max-width: 85vw; max-height: 36vh; }
     }
   </style>
 </head>
@@ -379,7 +395,7 @@
       </div>
     </section>
 
-    <!-- 2. 50/50 STICKY SCROLL-REVEAL (ARTIST STATEMENT) -->
+    <!-- 2. 50/50 STICKY SCROLL-REVEAL (CONTINUOUS ARTIST STATEMENT - NO SUBHEADINGS) -->
     <section class="fifty-fifty-scroll" id="statement">
       <div class="fifty-fifty-sticky">
         <!-- Left Pinned Visual Frame -->
@@ -389,17 +405,16 @@
           <img src="IMG_1828_1.png" alt="Bedroom studio guitar session" class="sticky-slide zoomable" data-slide="2" onclick="openLightboxBySrc(this.src, 'In Their Element')" />
           <img src="IMG_2419.png" alt="Acoustic guitar outdoors at sunset" class="sticky-slide zoomable" data-slide="3" onclick="openLightboxBySrc(this.src, 'Translating the Energy')" />
           <div class="media-hud">
-            <span id="hud-plate">THE ATMOSPHERE</span>
-            <span id="hud-chapter">PART 01 / 04</span>
+            <span>ARTIST STATEMENT</span>
+            <span id="hud-chapter">01 / 04</span>
           </div>
         </div>
 
-        <!-- Right Sliding Statement Panels (251 Words Total) -->
+        <!-- Right Sliding Statement Panels (251 Words Total, Continuous Flow) -->
         <div class="sticky-panels-stage">
-          <!-- Panel 1 -->
+          <!-- Paragraph 1 -->
           <article class="scroll-panel active" data-index="0">
-            <span class="panel-counter">01 / Artist Statement / Part I</span>
-            <h2>The Atmosphere.</h2>
+            <span class="panel-counter">01 / Artist Statement</span>
             <p>
               For me, photography is about capturing the essence of a moment, the actual vibe of being there. To do that, I manipulate the composition, colors, and lighting to recreate the atmosphere rather than just taking a straight, realistic picture.
             </p>
@@ -408,10 +423,9 @@
             </div>
           </article>
 
-          <!-- Panel 2 -->
+          <!-- Paragraph 2 -->
           <article class="scroll-panel" data-index="1">
-            <span class="panel-counter">01 / Artist Statement / Part II</span>
-            <h2>The Feeling.</h2>
+            <span class="panel-counter">01 / Artist Statement</span>
             <p>
               When someone looks at my work, I don’t necessarily want them to say, "Wow, this is a perfect recreation of what that place looked like." Instead, I want them to look at it and think, "I can almost imagine what it felt like when Preston took this photo." I want the viewer to feel the exact same feeling I felt when I pressed the shutter. That’s the core of my philosophy.
             </p>
@@ -420,10 +434,9 @@
             </div>
           </article>
 
-          <!-- Panel 3 -->
+          <!-- Paragraph 3 -->
           <article class="scroll-panel" data-index="2">
-            <span class="panel-counter">01 / Artist Statement / Part III</span>
-            <h2>In Their Element.</h2>
+            <span class="panel-counter">01 / Artist Statement</span>
             <p>
               For this project, a massive part of the process was talking and working directly with different musicians. I wanted to learn what they liked to play and where they actually felt comfortable doing it. Whether that meant shooting in a cramped dive bar, their own bedroom, a dark stage, or out in the open, I wanted to meet them in their element.
             </p>
@@ -432,10 +445,9 @@
             </div>
           </article>
 
-          <!-- Panel 4 -->
+          <!-- Paragraph 4 -->
           <article class="scroll-panel" data-index="3">
-            <span class="panel-counter">01 / Artist Statement / Part IV</span>
-            <h2>In the Room.</h2>
+            <span class="panel-counter">01 / Artist Statement</span>
             <p>
               By having those conversations and really tuning into their environment, I could figure out what made those spaces special to them. From there, my goal was to use my camera to translate that energy and recreate the exact feeling of me just sitting there in the room, listening to them play their music.
             </p>
@@ -468,8 +480,8 @@
             </div>
           </article>
 
-          <!-- 2. IMG_1897 (Portrait) -->
-          <article class="art-card span-4 wide">
+          <!-- 2. IMG_1897 (Vertical/Portrait) -->
+          <article class="art-card span-4 wide vertical-card">
             <div class="art-img-wrap">
               <img src="IMG_1897.png" alt="White Fender Stratocaster and tube amplifier in warm light" class="zoomable gallery-item" data-title="02 // Warm Tube Tone" />
             </div>
@@ -489,8 +501,8 @@
             </div>
           </article>
 
-          <!-- 5. 20261029_221547 (Portrait) -->
-          <article class="art-card span-4 tall">
+          <!-- 5. 20261029_221547 (Vertical/Portrait) -->
+          <article class="art-card span-4 tall vertical-card">
             <div class="art-img-wrap">
               <img src="20261029_221547.png" alt="High-energy live vocal and guitar performance bathed in bright magenta light" class="zoomable gallery-item" data-title="05 // Overdrive & Spotlight" />
             </div>
@@ -517,8 +529,8 @@
             </div>
           </article>
 
-          <!-- 9. IMG_2403 (Portrait) -->
-          <article class="art-card span-4 tall">
+          <!-- 9. IMG_2403 (Vertical/Portrait) -->
+          <article class="art-card span-4 tall vertical-card">
             <div class="art-img-wrap">
               <img src="IMG_2403.png" alt="Silhouette of guitarist on a dark stage edged in violet rim light" class="zoomable gallery-item" data-title="09 // Dark Stage Silhouette" />
             </div>
@@ -534,42 +546,25 @@
       </div>
     </section>
 
-    <!-- 4. THE ARTIST SLAB -->
+    <!-- 4. COMPACT ABOUT THE PHOTOGRAPHER SLAB -->
     <section class="giant-section" id="artist">
-      <div class="giant-slab light-slab reveal-slab">
-        <div class="slab-header">
+      <div class="giant-slab light-slab reveal-slab artist-slab-compact">
+        <div class="slab-header" style="margin-bottom: 2.25rem; padding-bottom: 1.25rem;">
           <div>
-            <span class="eyebrow" style="color: #0284c7;">03 / About the Photographer</span>
-            <h2>Preston Breeze</h2>
+            <span class="eyebrow" style="color: #0284c7; margin-bottom: 0.5rem;">03 / About the Photographer</span>
+            <h2 style="font-size: clamp(1.75rem, 3.2vw, 2.5rem);">Preston Breeze</h2>
           </div>
-          <span style="font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--muted-dark);">
-            SALT LAKE CITY, UTAH
-          </span>
         </div>
 
         <div class="artist-grid">
-          <div class="portrait-frame zoomable" onclick="openDualArtistPortraits()">
+          <div class="portrait-frame zoomable" onclick="openLightboxBySrc('IMG_1828_1.png', 'Preston Breeze // Studio Session')">
             <img src="IMG_1828_1.png" alt="Preston Breeze playing Stratocaster guitar" />
-            <div class="portrait-tag">
-              <span>THE ARTIST</span>
-              <span>CLICK TO VIEW BOTH PORTRAITS [+]</span>
-            </div>
           </div>
 
-          <div class="artist-bio">
-            <div class="artist-meta-grid">
-              <div>
-                <span>LOCATION</span>
-                <strong>Salt Lake City, UT</strong>
-              </div>
-              <div>
-                <span>APPROACH</span>
-                <strong>Vibe, Color &amp; Atmosphere</strong>
-              </div>
-              <div>
-                <span>PROJECT</span>
-                <strong>Visualising Music/Sound</strong>
-              </div>
+          <div class="artist-details">
+            <div class="artist-location-pill">
+              <span>LOCATION</span>
+              <strong>Salt Lake City, UT</strong>
             </div>
           </div>
         </div>
@@ -589,21 +584,8 @@
 
   <!-- Fullscreen Lightbox -->
   <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
-    <!-- Standard Single-Photo View -->
     <div class="lightbox-single-wrap" id="lb-single-wrap">
       <img id="lightbox-img" src="" alt="Expanded view" />
-    </div>
-
-    <!-- Dual Artist Portrait View -->
-    <div class="lightbox-dual-wrap" id="lb-dual-wrap">
-      <div class="lightbox-dual-card">
-        <img id="lb-dual-img-1" src="IMG_1828_1.png" alt="Studio Guitar Portrait" />
-        <span>In the Studio</span>
-      </div>
-      <div class="lightbox-dual-card">
-        <img id="lb-dual-img-2" src="IMG_2419.png" alt="Outdoor Acoustic Portrait" />
-        <span>In the Open</span>
-      </div>
     </div>
 
     <div class="lightbox-bar">
@@ -636,8 +618,6 @@
     const panels = document.querySelectorAll('.scroll-panel');
     const slides = document.querySelectorAll('.sticky-slide');
     const hudChapter = document.getElementById('hud-chapter');
-    const hudPlate = document.getElementById('hud-plate');
-    const plateLabels = ['THE ATMOSPHERE', 'THE FEELING', 'IN THEIR ELEMENT', 'IN THE ROOM'];
 
     // Live Clock logic for the telemetry bar
     function updateClock() {
@@ -669,7 +649,7 @@
         bgVertical.style.objectPosition = `center ${(pct * 100).toFixed(2)}%`;
       }
 
-      // 50/50 Split-Screen Scroll Reveal Logic (4 Statement Panels)
+      // 50/50 Split-Screen Scroll Reveal Logic (4 Continuous Statement Paragraphs)
       if (window.innerWidth > 980 && fiftySection) {
         const rect = fiftySection.getBoundingClientRect();
         const totalScrollable = rect.height - window.innerHeight;
@@ -692,8 +672,7 @@
             slide.classList.toggle('active', idx === activeIdx);
           });
 
-          hudChapter.textContent = `PART 0${activeIdx + 1} / 0${panels.length}`;
-          hudPlate.textContent = plateLabels[activeIdx];
+          hudChapter.textContent = `0${activeIdx + 1} / 0${panels.length}`;
         }
       }
     }, { passive: true });
@@ -735,7 +714,7 @@
       el.addEventListener('mouseleave', () => cursorRing.classList.remove('active'));
     });
 
-    // 4. Fullscreen Lightbox with Single & Dual Portrait Mode
+    // 4. Fullscreen Lightbox
     const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
     let currentLbIndex = 0;
 
@@ -746,35 +725,21 @@
       });
     });
 
-    function setSingleLightboxMode() {
-      document.getElementById('lb-single-wrap').style.display = 'flex';
-      document.getElementById('lb-dual-wrap').style.display = 'none';
-      document.getElementById('lb-prev-btn').style.display = 'inline-block';
-      document.getElementById('lb-next-btn').style.display = 'inline-block';
-    }
-
     function showLightboxItem(index) {
       const item = galleryItems[index];
       if (!item) return;
-      setSingleLightboxMode();
+      document.getElementById('lb-prev-btn').style.display = 'inline-block';
+      document.getElementById('lb-next-btn').style.display = 'inline-block';
       document.getElementById('lightbox-img').src = item.src;
       document.getElementById('lightbox-caption').textContent = item.dataset.title || 'PORTFOLIO VIEW';
       document.getElementById('lightbox').classList.add('active');
     }
 
     function openLightboxBySrc(src, title) {
-      setSingleLightboxMode();
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = title || 'PORTFOLIO VIEW';
-      document.getElementById('lightbox').classList.add('active');
-    }
-
-    function openDualArtistPortraits() {
-      document.getElementById('lb-single-wrap').style.display = 'none';
-      document.getElementById('lb-dual-wrap').style.display = 'flex';
       document.getElementById('lb-prev-btn').style.display = 'none';
       document.getElementById('lb-next-btn').style.display = 'none';
-      document.getElementById('lightbox-caption').textContent = 'PRESTON BREEZE // IN THE STUDIO & IN THE OPEN';
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = title || 'PORTFOLIO VIEW';
       document.getElementById('lightbox').classList.add('active');
     }
 
@@ -791,7 +756,7 @@
       const lbActive = document.getElementById('lightbox').classList.contains('active');
       if (!lbActive) return;
       if (e.key === 'Escape') closeLightbox();
-      if (document.getElementById('lb-single-wrap').style.display !== 'none') {
+      if (document.getElementById('lb-prev-btn').style.display !== 'none') {
         if (e.key === 'ArrowRight') stepLightbox(1);
         if (e.key === 'ArrowLeft') stepLightbox(-1);
       }
