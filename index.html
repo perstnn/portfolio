@@ -10,15 +10,14 @@
   <style>
     :root {
       --bg-dark: #07080a;
-      --slab-dark: rgba(11, 13, 17, 0.88);
-      --slab-light: rgba(246, 246, 243, 0.96);
+      --slab-dark: rgba(11, 13, 17, 0.9);
+      --slab-panel: rgba(11, 13, 17, 0.94);
       --text-light: #f4f4f6;
       --text-dark: #0c0e12;
       --muted-light: #9ca3af;
-      --muted-dark: #4b5563;
-      --accent: #38bdf8;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.45);
       --border-glass: rgba(255, 255, 255, 0.14);
-      --border-dark: rgba(12, 14, 18, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,193 +32,343 @@
 
     /* Top Scroll Progress Bar */
     .scroll-progress {
-      position: fixed; top: 0; left: 0; height: 3px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
       background: linear-gradient(90deg, #ffffff, var(--accent));
-      width: 0%; z-index: 2000; transition: width 0.08s linear;
+      width: 0%;
+      z-index: 2000;
+      transition: width 0.08s linear;
     }
 
     /* Custom Follower Cursor (Desktop) */
     .cursor-dot, .cursor-ring {
-      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 1999;
-      border-radius: 50%; transform: translate(-50%, -50%);
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
       transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, border-color 0.3s ease;
     }
-    .cursor-dot { width: 6px; height: 6px; background: #ffffff; }
+    .cursor-dot { width: 6px; height: 6px; background: var(--accent); }
     .cursor-ring {
-      width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, 0.45);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.12em; color: transparent;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      color: transparent;
     }
     .cursor-ring.active {
-      width: 78px; height: 78px; background: rgba(255, 255, 255, 0.96);
-      color: var(--text-dark); font-weight: 700; border-color: transparent;
+      width: 78px;
+      height: 78px;
+      background: rgba(245, 158, 11, 0.95);
+      color: var(--text-dark);
+      font-weight: 700;
+      border-color: transparent;
     }
-    @media (max-width: 900px) { .cursor-dot, .cursor-ring { display: none; } }
+    @media (max-width: 900px) {
+      .cursor-dot, .cursor-ring { display: none; }
+    }
 
     /* Single Vertical Scrolling Backdrop (IMG_1897) */
     .backdrop-container {
-      position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #07080a;
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: #07080a;
     }
     .bg-vertical-scroll {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center 0%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 0%;
       will-change: object-position, transform;
-      filter: brightness(0.88) contrast(1.04);
+      filter: brightness(0.84) contrast(1.06);
     }
     .backdrop-overlay {
-      position: fixed; inset: 0; z-index: -1;
-      background: radial-gradient(circle at 50% 30%, rgba(7, 8, 10, 0.25) 0%, rgba(7, 8, 10, 0.80) 100%);
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 50% 30%, rgba(7, 8, 10, 0.25) 0%, rgba(7, 8, 10, 0.84) 100%);
       pointer-events: none;
     }
 
     /* Sticky Telemetry Status Bar + Navbar */
     .site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 900; }
     .telemetry-bar {
-      background: rgba(7, 8, 10, 0.9); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-glass); padding: 0.45rem 5%;
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--muted-light);
+      background: rgba(7, 8, 10, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 0.45rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-light);
     }
     .telemetry-bar span strong { color: #ffffff; }
     .status-pill { display: inline-flex; align-items: center; gap: 0.45rem; color: #ffffff; }
     .status-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-      box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+      animation: pulse 2s infinite;
     }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
     .nav-bar {
-      padding: 1.35rem 5%; display: flex; justify-content: space-between; align-items: center;
+      padding: 1.35rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       transition: background 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
       border-bottom: 1px solid transparent;
     }
     .nav-bar.scrolled {
-      background: rgba(10, 12, 16, 0.88); backdrop-filter: blur(20px);
-      padding: 0.95rem 5%; border-bottom: 1px solid var(--border-glass);
+      background: rgba(10, 12, 16, 0.9);
+      backdrop-filter: blur(20px);
+      padding: 0.95rem 5%;
+      border-bottom: 1px solid var(--border-glass);
     }
     .brand-logo {
-      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem;
-      letter-spacing: 0.18em; text-transform: uppercase; color: #ffffff; text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: none;
     }
     .nav-links { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
     .nav-links a {
-      font-family: 'Space Mono', monospace; font-size: 0.73rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: rgba(255, 255, 255, 0.85); text-decoration: none;
-      position: relative; padding-bottom: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.73rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
     }
     .nav-links a::after {
-      content: ''; position: absolute; left: 0; bottom: 0; width: 0%; height: 2px;
-      background: #ffffff; transition: width 0.3s ease;
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
     }
     .nav-links a:hover::after { width: 100%; }
 
     /* SECTION 1: Monumental Hero */
     .hero {
-      min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 8rem 5% 5rem; position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8rem 5% 5rem;
+      position: relative;
     }
     .hero-box {
-      max-width: 1060px; background: var(--slab-dark); backdrop-filter: blur(22px);
-      border: 1px solid var(--border-glass); padding: clamp(2.5rem, 5vw, 4.5rem);
+      max-width: 1060px;
+      background: var(--slab-dark);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glass);
+      padding: clamp(2.5rem, 5vw, 4.5rem);
       box-shadow: 0 40px 100px rgba(0, 0, 0, 0.65);
     }
     .eyebrow {
-      font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.25em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 1.1rem; display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+      display: block;
     }
     .hero h1 {
-      font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 7.5vw, 6.2rem);
-      font-weight: 800; line-height: 0.96; letter-spacing: -0.03em;
-      text-transform: uppercase; margin-bottom: 1rem;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7.5vw, 6.2rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
     }
     .hero-lead {
-      font-family: 'Space Mono', monospace; font-size: clamp(1rem, 1.8vw, 1.25rem);
-      letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
-      font-weight: 400; margin-bottom: 0;
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 400;
+      margin-bottom: 0;
     }
 
-    /* SECTION 2: 50/50 Sticky Scroll-Reveal Engine (Continuous Artist Statement) */
+    /* SECTION 2: 50/50 Sticky Scroll-Reveal Engine (Dark Glass Panels) */
     .fifty-fifty-scroll { position: relative; height: 380vh; }
     .fifty-fifty-sticky {
-      position: sticky; top: 0; height: 100vh; width: 100%;
-      display: grid; grid-template-columns: 1.08fr 0.92fr; overflow: hidden;
-      padding: 6.5rem 5% 3.5rem; gap: 2.5rem; align-items: center;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      overflow: hidden;
+      padding: 6.5rem 5% 3.5rem;
+      gap: 2.5rem;
+      align-items: center;
     }
     .sticky-media-box {
-      position: relative; height: 100%; max-height: 78vh; background: var(--slab-dark);
-      border: 1px solid var(--border-glass); overflow: hidden;
+      position: relative;
+      height: 100%;
+      max-height: 78vh;
+      background: var(--slab-dark);
+      border: 1px solid var(--border-glass);
+      overflow: hidden;
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
     }
     .sticky-slide {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      opacity: 0; transform: scale(1.08);
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.08);
       transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: zoom-in;
     }
     .sticky-slide.active { opacity: 1; transform: scale(1); z-index: 2; }
+    /* Crop Carson's foot on the 4th sticky slide */
+    .sticky-slide.crop-carson {
+      object-position: center 22%;
+      transform-origin: center top;
+      transform: scale(1.22);
+    }
+    .sticky-slide.crop-carson.active {
+      transform: scale(1.16);
+    }
     .media-hud {
-      position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; z-index: 5;
-      background: rgba(7, 8, 10, 0.84); backdrop-filter: blur(12px);
-      border: 1px solid var(--border-glass); padding: 1rem 1.25rem;
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em;
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      z-index: 5;
+      background: rgba(7, 8, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
     .sticky-panels-stage { position: relative; height: 100%; max-height: 78vh; }
     .scroll-panel {
-      position: absolute; inset: 0; background: var(--slab-light); color: var(--text-dark);
-      padding: clamp(2.25rem, 4.5vw, 4.25rem); display: flex; flex-direction: column; justify-content: center;
-      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.55); opacity: 0;
-      transform: translateY(70px) scale(0.97); pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background: var(--slab-panel);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glass);
+      color: var(--text-light);
+      padding: clamp(2.25rem, 4.5vw, 4.25rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(70px) scale(0.97);
+      pointer-events: none;
       transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .scroll-panel.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
     .scroll-panel.passed { opacity: 0; transform: translateY(-70px) scale(0.97); }
     .panel-counter {
-      font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.2em; text-transform: uppercase; color: #0284c7; margin-bottom: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
     }
     .scroll-panel p {
       font-size: clamp(1.08rem, 1.35vw, 1.22rem);
-      color: var(--text-dark);
+      color: var(--text-light);
       margin-bottom: 1.5rem;
       line-height: 1.85;
       font-weight: 400;
     }
     .panel-progress-dots { display: flex; gap: 0.6rem; margin-top: 1.5rem; }
-    .dot { height: 4px; flex: 1; background: rgba(12, 14, 18, 0.15); transition: background 0.3s ease; }
-    .dot.active { background: var(--text-dark); }
+    .dot { height: 4px; flex: 1; background: rgba(255, 255, 255, 0.16); transition: background 0.3s ease; }
+    .dot.active { background: var(--accent); }
 
     /* SECTION 3: Giant Exhibition Bento Gallery Slabs */
     .giant-section { padding: 4.5rem 5%; position: relative; z-index: 5; }
     .giant-slab {
-      max-width: 1360px; margin: 0 auto; background: var(--slab-dark); backdrop-filter: blur(24px);
-      border: 1px solid var(--border-glass); padding: clamp(2rem, 5vw, 5rem);
-      box-shadow: 0 40px 110px rgba(0, 0, 0, 0.75); opacity: 0;
+      max-width: 1360px;
+      margin: 0 auto;
+      background: var(--slab-dark);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border-glass);
+      padding: clamp(2rem, 5vw, 5rem);
+      box-shadow: 0 40px 110px rgba(0, 0, 0, 0.75);
+      opacity: 0;
       transform: translateY(60px);
       transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .giant-slab.light-slab {
-      background: var(--slab-light); color: var(--text-dark); border: 1px solid var(--border-dark);
-    }
     .giant-slab.visible { opacity: 1; transform: translateY(0); }
     .slab-header {
-      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
-      gap: 1.5rem; margin-bottom: 3rem; padding-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1.75rem;
       border-bottom: 1px solid var(--border-glass);
     }
-    .light-slab .slab-header { border-bottom-color: var(--border-dark); }
     .slab-header h2 {
-      font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4.5vw, 3.5rem);
-      font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #ffffff;
     }
 
     /* Curated 12-Column Exhibition Grid (10 Photographs) */
     .gallery-bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.75rem; }
     .art-card {
-      position: relative; background: #050608; border: 1px solid var(--border-glass);
-      overflow: hidden; display: flex; flex-direction: column;
+      position: relative;
+      background: #050608;
+      border: 1px solid var(--border-glass);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .span-8 { grid-column: span 8; }
     .span-6 { grid-column: span 6; }
@@ -230,16 +379,27 @@
     .art-card.wide .art-img-wrap { min-height: 480px; }
     .art-card.vertical-card .art-img-wrap { aspect-ratio: 3 / 4; min-height: 560px; }
     .art-img-wrap img {
-      width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
       transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
     }
     .art-card:hover .art-img-wrap img { transform: scale(1.045); }
 
-    /* SECTION 4: Compact, Balanced About the Photographer Slab */
-    .artist-slab-compact {
-      max-width: 960px;
-      margin: 0 auto;
+    /* Crop Carson's foot in the gallery grid */
+    .art-img-wrap img.crop-carson {
+      object-position: center 22%;
+      transform-origin: center top;
+      transform: scale(1.16);
     }
+    .art-card:hover .art-img-wrap img.crop-carson {
+      transform: scale(1.21);
+    }
+
+    /* SECTION 4: Compact About the Photographer Slab (Dark Glass) */
+    .artist-slab-compact { max-width: 960px; margin: 0 auto; }
     .artist-grid {
       display: grid;
       grid-template-columns: 320px 1fr;
@@ -247,104 +407,157 @@
       align-items: center;
     }
     .portrait-frame {
-      position: relative; border: 1px solid var(--border-dark); overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16); background: #000; cursor: zoom-in;
+      position: relative;
+      border: 1px solid var(--border-glass);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #000;
+      cursor: zoom-in;
       aspect-ratio: 4 / 5;
     }
     .portrait-frame img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center center;
-      display: block; transition: transform 0.7s ease;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.7s ease;
     }
     .portrait-frame:hover img { transform: scale(1.03); }
-    .artist-details {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1.5rem;
-    }
-    .artist-details h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      color: var(--text-dark);
-    }
+    .artist-details { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
     .artist-location-pill {
       display: inline-flex;
       flex-direction: column;
       gap: 0.35rem;
       padding: 1.1rem 1.4rem;
-      background: rgba(12, 14, 18, 0.05);
-      border-left: 3px solid #0284c7;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--accent);
       font-family: 'Space Mono', monospace;
     }
     .artist-location-pill span {
       font-size: 0.7rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--muted-dark);
+      color: var(--muted-light);
     }
     .artist-location-pill strong {
       font-size: 1rem;
-      color: var(--text-dark);
+      color: #ffffff;
       letter-spacing: 0.05em;
     }
 
     /* SECTION 5: Monumental Cutout Finale */
     .monument-cutout { position: relative; padding: 7rem 5% 3rem; text-align: center; overflow: hidden; }
     .cutout-word {
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: clamp(3.2rem, 12.5vw, 12rem); line-height: 0.88;
-      letter-spacing: -0.04em; text-transform: uppercase;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 12.5vw, 12rem);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
       background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.15) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6)); user-select: none;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+      user-select: none;
     }
 
     footer {
-      background: rgba(7, 8, 10, 0.94); border-top: 1px solid var(--border-glass);
-      padding: 2.5rem 5%; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1rem; font-family: 'Space Mono', monospace;
-      font-size: 0.75rem; color: var(--muted-light);
+      background: rgba(7, 8, 10, 0.94);
+      border-top: 1px solid var(--border-glass);
+      padding: 2.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted-light);
     }
 
     /* Fullscreen Lightbox */
     .lightbox {
-      display: none; position: fixed; inset: 0; background: rgba(5, 6, 8, 0.96);
-      z-index: 3000; flex-direction: column; justify-content: center; align-items: center; padding: 2rem;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 8, 0.96);
+      z-index: 3000;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
     }
     .lightbox.active { display: flex; }
     .lightbox-single-wrap { display: flex; justify-content: center; align-items: center; }
     .lightbox-single-wrap img {
-      width: auto; height: auto; max-width: 90vw; max-height: 80vh; object-fit: contain;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85); border: 1px solid var(--border-glass);
+      width: auto;
+      height: auto;
+      max-width: 90vw;
+      max-height: 76vh;
+      object-fit: contain;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      border: 1px solid var(--border-glass);
+    }
+    .lightbox-caption-block {
+      margin-top: 1.25rem;
+      text-align: center;
+      max-width: 680px;
+    }
+    .lightbox-title {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .lightbox-vibe {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.98rem;
+      color: rgba(244, 244, 246, 0.88);
+      font-weight: 300;
     }
     .lightbox-bar {
-      margin-top: 1.4rem; display: flex; align-items: center; gap: 1.5rem;
-      font-family: 'Space Mono', monospace; font-size: 0.78rem;
-      color: var(--text-light); letter-spacing: 0.12em;
+      margin-top: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
     }
     .lb-btn {
-      background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border-glass);
-      color: #ffffff; padding: 0.5rem 1rem; font-family: 'Space Mono', monospace;
-      font-size: 0.75rem; cursor: pointer; text-transform: uppercase; transition: background 0.2s ease;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-glass);
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .lb-btn:hover { background: #ffffff; color: #000000; }
+    .lb-btn:hover { background: var(--accent); color: #000000; border-color: var(--accent); }
 
     @media (max-width: 980px) {
       .fifty-fifty-scroll { height: auto; }
       .fifty-fifty-sticky {
-        position: relative; height: auto; grid-template-columns: 1fr; padding: 4rem 5%;
+        position: relative;
+        height: auto;
+        grid-template-columns: 1fr;
+        padding: 4rem 5%;
       }
       .sticky-media-box { height: 420px; }
       .sticky-panels-stage {
-        height: auto; max-height: none; display: flex; flex-direction: column; gap: 1.5rem;
+        height: auto;
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
       }
-      .scroll-panel {
-        position: relative; opacity: 1 !important; transform: none !important; pointer-events: auto;
-      }
+      .scroll-panel { position: relative; opacity: 1 !important; transform: none !important; pointer-events: auto; }
       .span-8, .span-6, .span-4 { grid-column: span 12; }
       .artist-grid { grid-template-columns: 1fr; }
       .portrait-frame { max-width: 340px; }
@@ -353,7 +566,6 @@
   </style>
 </head>
 <body>
-
   <!-- Top Scroll Progress Indicator -->
   <div class="scroll-progress" id="scroll-progress"></div>
 
@@ -395,22 +607,26 @@
       </div>
     </section>
 
-    <!-- 2. 50/50 STICKY SCROLL-REVEAL (CONTINUOUS ARTIST STATEMENT - NO SUBHEADINGS) -->
+    <!-- 2. 50/50 STICKY SCROLL-REVEAL (CONTINUOUS ARTIST STATEMENT) -->
     <section class="fifty-fifty-scroll" id="statement">
       <div class="fifty-fifty-sticky">
         <!-- Left Pinned Visual Frame -->
         <div class="sticky-media-box">
-          <img src="IMG_1929.png" alt="Neon jam session" class="sticky-slide active zoomable" data-slide="0" onclick="openLightboxBySrc(this.src, 'Neon Jam Session')" />
-          <img src="20261029_211700.png" alt="Live dive bar stage performance" class="sticky-slide zoomable" data-slide="1" onclick="openLightboxBySrc(this.src, 'Live Stage Atmosphere')" />
-          <img src="IMG_1828_1.png" alt="Bedroom studio guitar session" class="sticky-slide zoomable" data-slide="2" onclick="openLightboxBySrc(this.src, 'In Their Element')" />
-          <img src="IMG_2419.png" alt="Acoustic guitar outdoors at sunset" class="sticky-slide zoomable" data-slide="3" onclick="openLightboxBySrc(this.src, 'Translating the Energy')" />
+          <img src="IMG_1929.png" alt="Neon jam session" class="sticky-slide active zoomable" data-slide="0"
+               onclick="openLightboxBySrc(this.src, 'Neon Bedroom Jam', 'Fun, chaotic, and late-night—just messing around with friends under neon lights.')" />
+          <img src="20261029_211700.png" alt="Live dive bar stage performance" class="sticky-slide zoomable" data-slide="1"
+               onclick="openLightboxBySrc(this.src, 'Dive Bar Set', 'Loud, cramped, and gritty. Pure dive bar energy.')" />
+          <img src="IMG_1828_1.png" alt="Bedroom studio guitar session" class="sticky-slide zoomable" data-slide="2"
+               onclick="openLightboxBySrc(this.src, 'Late Night Practice', 'Moody, quiet, and in the zone—just winding down with the guitar.')" />
+          <img src="IMG_2419.png" alt="Acoustic guitar outdoors at sunset" class="sticky-slide zoomable crop-carson" data-slide="3"
+               onclick="openLightboxBySrc(this.src, 'Open Air Sunset', 'Wide open, golden, and peaceful—best way to end the day.')" />
           <div class="media-hud">
             <span>ARTIST STATEMENT</span>
             <span id="hud-chapter">01 / 04</span>
           </div>
         </div>
 
-        <!-- Right Sliding Statement Panels (251 Words Total, Continuous Flow) -->
+        <!-- Right Sliding Statement Panels (Dark Glass) -->
         <div class="sticky-panels-stage">
           <!-- Paragraph 1 -->
           <article class="scroll-panel active" data-index="0">
@@ -427,7 +643,7 @@
           <article class="scroll-panel" data-index="1">
             <span class="panel-counter">01 / Artist Statement</span>
             <p>
-              When someone looks at my work, I don’t necessarily want them to say, "Wow, this is a perfect recreation of what that place looked like." Instead, I want them to look at it and think, "I can almost imagine what it felt like when Preston took this photo." I want the viewer to feel the exact same feeling I felt when I pressed the shutter. That’s the core of my philosophy.
+              When someone looks at my work, I don’t care if they think it’s a perfect recreation of what the room looked like. I want them to look at it and feel like they were actually standing there with me. The whole point is capturing the meaning and energy of that second. So, whatever I felt when I hit the shutter is what hits them when they see the frame.
             </p>
             <div class="panel-progress-dots">
               <span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span>
@@ -459,7 +675,7 @@
       </div>
     </section>
 
-    <!-- 3. GALLERY SECTION: VISUALISING MUSIC/SOUND (10 PHOTOGRAPHS) -->
+    <!-- 3. GALLERY SECTION: VISUALISING MUSIC/SOUND (10 WORKS, LESS NEON -> MORE NEON) -->
     <section class="giant-section" id="gallery">
       <div class="giant-slab reveal-slab">
         <div class="slab-header">
@@ -473,91 +689,111 @@
         </div>
 
         <div class="gallery-bento">
-          <!-- 1. IMG_1929 (Landscape) -->
-          <article class="art-card span-8 wide">
+          <!-- 1. IMG_1978 (B&W Natural / Least Neon) -->
+          <article class="art-card span-6">
             <div class="art-img-wrap">
-              <img src="IMG_1929.png" alt="Two musicians playing guitar under neon blue and magenta lighting" class="zoomable gallery-item" data-title="01 // Neon Bedroom Jam" />
+              <img src="IMG_1978.png" alt="Black and white portrait playing acoustic guitar outdoors" class="zoomable gallery-item"
+                   data-title="01 // Unplugged Monochrome"
+                   data-caption="Crisp, stripped-back, and a little fall-esque." />
             </div>
           </article>
 
-          <!-- 2. IMG_1897 (Vertical/Portrait) -->
+          <!-- 2. IMG_2419 (Golden Hour Sunset - Carson's Photo Cropped) -->
+          <article class="art-card span-6">
+            <div class="art-img-wrap">
+              <img src="IMG_2419.png" alt="Acoustic guitarist seated on a mountain overlook at golden hour sunset" class="zoomable gallery-item crop-carson"
+                   data-title="02 // Open Air Sunset"
+                   data-caption="Wide open, golden, and peaceful—best way to end the day." />
+            </div>
+          </article>
+
+          <!-- 3. IMG_1897 (Warm Tube Light - Vertical) -->
           <article class="art-card span-4 wide vertical-card">
             <div class="art-img-wrap">
-              <img src="IMG_1897.png" alt="White Fender Stratocaster and tube amplifier in warm light" class="zoomable gallery-item" data-title="02 // Warm Tube Tone" />
+              <img src="IMG_1897.png" alt="White Fender Stratocaster and tube amplifier in warm light" class="zoomable gallery-item"
+                   data-title="03 // Warm Tube Tone"
+                   data-caption="Warm, quiet, and cozy. Feels like the amp just finished heating up." />
             </div>
           </article>
 
-          <!-- 3. 20261029_211700 (Landscape) -->
-          <article class="art-card span-6">
+          <!-- 4. IMG_1828_1 (Moody Bedroom Studio - Landscape) -->
+          <article class="art-card span-8 wide">
             <div class="art-img-wrap">
-              <img src="20261029_211700.png" alt="Full band playing live in a dimly lit dive bar with red and blue stage lights" class="zoomable gallery-item" data-title="03 // Dive Bar Set" />
+              <img src="IMG_1828_1.png" alt="Playing white Stratocaster in quiet bedroom studio light" class="zoomable gallery-item"
+                   data-title="04 // Late Night Practice"
+                   data-caption="Moody, quiet, and in the zone—just winding down with the guitar." />
             </div>
           </article>
 
-          <!-- 4. 20261029_220419 (Landscape) -->
-          <article class="art-card span-6">
-            <div class="art-img-wrap">
-              <img src="20261029_220419.png" alt="Green electric guitar glowing under saturated magenta stage lights" class="zoomable gallery-item" data-title="04 // Stage Saturation" />
-            </div>
-          </article>
-
-          <!-- 5. 20261029_221547 (Vertical/Portrait) -->
+          <!-- 5. IMG_2403 (Dark Stage Silhouette - Vertical) -->
           <article class="art-card span-4 tall vertical-card">
             <div class="art-img-wrap">
-              <img src="20261029_221547.png" alt="High-energy live vocal and guitar performance bathed in bright magenta light" class="zoomable gallery-item" data-title="05 // Overdrive & Spotlight" />
+              <img src="IMG_2403.png" alt="Silhouette of guitarist on a dark stage edged in violet rim light" class="zoomable gallery-item"
+                   data-title="05 // Dark Stage Silhouette"
+                   data-caption="Epic, moody, and larger than life in the shadows." />
             </div>
           </article>
 
-          <!-- 6. IMG_1828_1 (Landscape) -->
+          <!-- 6. IMG_1954 (Crimson Fretwork - Landscape) -->
           <article class="art-card span-8 tall">
             <div class="art-img-wrap">
-              <img src="IMG_1828_1.png" alt="Playing white Stratocaster in quiet bedroom studio light" class="zoomable gallery-item" data-title="06 // Late Night Practice" />
+              <img src="IMG_1954.png" alt="Close-up of hands playing electric guitar in red lighting" class="zoomable gallery-item"
+                   data-title="06 // Crimson Fretwork"
+                   data-caption="Dark, intense, and zoomed right into the groove." />
             </div>
           </article>
 
-          <!-- 7. IMG_1954 (Landscape) -->
+          <!-- 7. 20261029_211700 (Dive Bar Red & Blue - Landscape) -->
           <article class="art-card span-6">
             <div class="art-img-wrap">
-              <img src="IMG_1954.png" alt="Close-up of hands playing electric guitar in red lighting" class="zoomable gallery-item" data-title="07 // Crimson Fretwork" />
+              <img src="20261029_211700.png" alt="Full band playing live in a dimly lit dive bar with red and blue stage lights" class="zoomable gallery-item"
+                   data-title="07 // Dive Bar Set"
+                   data-caption="Loud, cramped, and gritty. Pure dive bar energy." />
             </div>
           </article>
 
-          <!-- 8. IMG_1978 (Landscape) -->
+          <!-- 8. IMG_1929 (Neon Bedroom Jam - Landscape) -->
           <article class="art-card span-6">
             <div class="art-img-wrap">
-              <img src="IMG_1978.png" alt="Black and white portrait playing acoustic guitar outdoors" class="zoomable gallery-item" data-title="08 // Unplugged Monochrome" />
+              <img src="IMG_1929.png" alt="Two musicians playing guitar under neon blue and magenta lighting" class="zoomable gallery-item"
+                   data-title="08 // Neon Bedroom Jam"
+                   data-caption="Fun, chaotic, and late-night—just messing around with friends under neon lights." />
             </div>
           </article>
 
-          <!-- 9. IMG_2403 (Vertical/Portrait) -->
+          <!-- 9. 20261029_220419 (Saturated Magenta Stage - Landscape) -->
+          <article class="art-card span-8 tall">
+            <div class="art-img-wrap">
+              <img src="20261029_220419.png" alt="Green electric guitar glowing under saturated magenta stage lights" class="zoomable gallery-item"
+                   data-title="09 // Stage Saturation"
+                   data-caption="Electric and saturated—the kind of room where you can feel the bass." />
+            </div>
+          </article>
+
+          <!-- 10. 20261029_221547 (Max Neon / Magenta Spotlight - Vertical) -->
           <article class="art-card span-4 tall vertical-card">
             <div class="art-img-wrap">
-              <img src="IMG_2403.png" alt="Silhouette of guitarist on a dark stage edged in violet rim light" class="zoomable gallery-item" data-title="09 // Dark Stage Silhouette" />
-            </div>
-          </article>
-
-          <!-- 10. IMG_2419 (Landscape) -->
-          <article class="art-card span-8 tall">
-            <div class="art-img-wrap">
-              <img src="IMG_2419.png" alt="Acoustic guitarist seated on a mountain overlook at golden hour sunset" class="zoomable gallery-item" data-title="10 // Open Air Sunset" />
+              <img src="20261029_221547.jpg" alt="High-energy live vocal and guitar performance bathed in bright magenta light" class="zoomable gallery-item"
+                   data-title="10 // Overdrive & Spotlight"
+                   data-caption="High-energy, raw, and completely locked into the song." />
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. COMPACT ABOUT THE PHOTOGRAPHER SLAB -->
+    <!-- 4. COMPACT ABOUT THE PHOTOGRAPHER SLAB (DARK GLASS) -->
     <section class="giant-section" id="artist">
-      <div class="giant-slab light-slab reveal-slab artist-slab-compact">
+      <div class="giant-slab reveal-slab artist-slab-compact">
         <div class="slab-header" style="margin-bottom: 2.25rem; padding-bottom: 1.25rem;">
           <div>
-            <span class="eyebrow" style="color: #0284c7; margin-bottom: 0.5rem;">03 / About the Photographer</span>
+            <span class="eyebrow" style="margin-bottom: 0.5rem;">03 / About the Photographer</span>
             <h2 style="font-size: clamp(1.75rem, 3.2vw, 2.5rem);">Preston Breeze</h2>
           </div>
         </div>
 
         <div class="artist-grid">
-          <div class="portrait-frame zoomable" onclick="openLightboxBySrc('IMG_1828_1.png', 'Preston Breeze // Studio Session')">
+          <div class="portrait-frame zoomable" onclick="openLightboxBySrc('IMG_1828_1.png', 'Preston Breeze // Studio Session', 'Moody, quiet, and in the zone—just winding down with the guitar.')">
             <img src="IMG_1828_1.png" alt="Preston Breeze playing Stratocaster guitar" />
           </div>
 
@@ -587,26 +823,32 @@
     <div class="lightbox-single-wrap" id="lb-single-wrap">
       <img id="lightbox-img" src="" alt="Expanded view" />
     </div>
-
+    <div class="lightbox-caption-block">
+      <span class="lightbox-title" id="lightbox-title">PORTFOLIO VIEW</span>
+      <span class="lightbox-vibe" id="lightbox-vibe"></span>
+    </div>
     <div class="lightbox-bar">
       <button class="lb-btn" id="lb-prev-btn" onclick="stepLightbox(-1)">&larr; Prev</button>
-      <span id="lightbox-caption">PHOTO VIEW</span>
       <button class="lb-btn" id="lb-next-btn" onclick="stepLightbox(1)">Next &rarr;</button>
       <button class="lb-btn" onclick="closeLightbox()">Close [ESC]</button>
     </div>
   </div>
 
   <script>
-    // Automatic Fallback Resolver: Checks root folder first, then /images/, then .jpg
+    // Automatic Fallback Resolver: Checks root folder first, then /images/, then .jpg/.png
     document.querySelectorAll('img').forEach(img => {
       img.addEventListener('error', function() {
         const rawSrc = this.getAttribute('src');
         if (!this.dataset.triedSubfolder && !rawSrc.startsWith('images/')) {
           this.dataset.triedSubfolder = 'true';
           this.src = 'images/' + rawSrc;
-        } else if (!this.dataset.triedJpg && rawSrc.endsWith('.png')) {
-          this.dataset.triedJpg = 'true';
-          this.src = rawSrc.replace('images/', '').replace(/\.png$/i, '.jpg');
+        } else if (!this.dataset.triedExt) {
+          this.dataset.triedExt = 'true';
+          if (rawSrc.endsWith('.png')) {
+            this.src = rawSrc.replace('images/', '').replace(/\.png$/i, '.jpg');
+          } else if (rawSrc.endsWith('.jpg')) {
+            this.src = rawSrc.replace('images/', '').replace(/\.jpg$/i, '.png');
+          }
         }
       });
     });
@@ -623,7 +865,11 @@
     function updateClock() {
       const now = new Date();
       const timeStr = now.toLocaleTimeString('en-US', {
-        timeZone: 'America/Denver', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'
+        timeZone: 'America/Denver',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
       });
       document.getElementById('live-time').textContent = timeStr + ' MST';
       requestAnimationFrame(updateClock);
@@ -731,15 +977,17 @@
       document.getElementById('lb-prev-btn').style.display = 'inline-block';
       document.getElementById('lb-next-btn').style.display = 'inline-block';
       document.getElementById('lightbox-img').src = item.src;
-      document.getElementById('lightbox-caption').textContent = item.dataset.title || 'PORTFOLIO VIEW';
+      document.getElementById('lightbox-title').textContent = item.dataset.title || 'PORTFOLIO VIEW';
+      document.getElementById('lightbox-vibe').textContent = item.dataset.caption || '';
       document.getElementById('lightbox').classList.add('active');
     }
 
-    function openLightboxBySrc(src, title) {
+    function openLightboxBySrc(src, title, caption) {
       document.getElementById('lb-prev-btn').style.display = 'none';
       document.getElementById('lb-next-btn').style.display = 'none';
       document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = title || 'PORTFOLIO VIEW';
+      document.getElementById('lightbox-title').textContent = title || 'PORTFOLIO VIEW';
+      document.getElementById('lightbox-vibe').textContent = caption || '';
       document.getElementById('lightbox').classList.add('active');
     }
 
